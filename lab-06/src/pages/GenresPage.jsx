@@ -1,10 +1,8 @@
+import { getGenres } from "../getGenres.js";
 import { Link } from "react-router";
 
 function GenresPage({ movies }) {
-  const firstMovies = movies.filter(movie =>
-    movies.find(other => other.genre === movie.genre) === movie
-  );
-  const genres = firstMovies.map(movie => movie.genre);
+  const genres = getGenres(movies);
 
   return (
     <>
